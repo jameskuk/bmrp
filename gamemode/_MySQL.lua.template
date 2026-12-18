@@ -1,0 +1,8 @@
+RP_MySQLConfig = {}
+
+RP_MySQLConfig.EnableMySQL = true
+RP_MySQLConfig.Host = "HOSTNAME"
+RP_MySQLConfig.Username = "USERNAME"
+RP_MySQLConfig.Password = "PASSWORD"
+RP_MySQLConfig.Database_name = "DATABASE_NAME"
+RP_MySQLConfig.Database_port = 3306

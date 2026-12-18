@@ -11,10 +11,10 @@ The gamemode combines DarkRP-style jobs, salaries, wallets, XP progression, door
 1. Install a current dedicated Garry's Mod server and copy this repository folder to `garrysmod/gamemodes/bmrp/`. Keep `bmrp.txt` beside the `gamemode/` directory; the folder and metadata file are both named `bmrp`.
 2. Copy the repository's `content/` tree into `garrysmod/gamemodes/content/`, preserving paths such as `models/`, `materials/`, and `sound/`. This repository does not contain a map BSP. Install and distribute the map you choose separately. See [Gamemode Creation on the Garry's Mod Wiki](https://wiki.facepunch.com/gmod/Gamemode_Creation) for the gamemode and shared-content folder layout.
 3. Mount Counter-Strike: Source content on the server and clients. The included CSS mount check warns that DarkRP will not work without it. Check the server console and client download for missing models, materials, and sounds; a scan found resource references that are not present in this repository and may depend on mounted content or other addons.
-4. Install the legacy `tmysql4` binary module compatible with the server platform, and configure both database connections: the core DarkRP database in `gamemode/_MySQL.lua` and the SourceBans connection in `gamemode/server/FAdmin_SQL.lua`. Both files contain historical connection settings; replace them with your own values and rotate any credentials that may have been exposed. Set up the expected DarkRP and SourceBans tables before opening the server.
+4. Set `GM.Config.devmode` in `gamemode/config.lua`. With `1`, SourceBans is skipped and `tmysql4` is not needed for a local SQLite-backed test. With `0`, install a compatible `tmysql4` module and configure both MySQL connections in `gamemode/_MySQL.lua` and `gamemode/server/FAdmin_SQL.lua`; replace the historical settings with your own credentials. BMRP creates the core and SourceBans tables automatically when their database connections succeed.
 5. Start with a disposable test database and a private server. Run the gamemode as `bmrp` (for example, `gamemode bmrp` in the server console or startup configuration), then check the server console for Lua errors, database failures, missing assets, and map setup issues.
 
-The core DarkRP database code has a SQLite fallback when `tmysql4` is unavailable, but the bundled SourceBans bridge still expects `tmysql4` and a reachable MySQL SourceBans database. The join check waits for the SourceBans ban list to load, so SQLite fallback alone is not a complete server setup.
+Set `GM.Config.devmode = 1` in `gamemode/config.lua` for local development to skip SourceBans and use an empty in-memory ban list. FAdmin ban commands still use the engine ban list, but bans are not persisted to SourceBans in dev mode. Set devmode to `0` for a live server; then BMRP requires `tmysql4`, a reachable SourceBans database, and a loaded ban list before allowing joins. BMRP creates missing SourceBans tables but does not migrate incompatible pre-existing layouts. The core DarkRP database can use its SQLite fallback when MySQL is unavailable.
 
 ## Server configuration
 
@@ -91,7 +91,7 @@ Door ownership and ATM placement are map-specific. ATMs are loaded from a per-ma
 ## First test run checklist
 
 - Confirm the gamemode loads as `bmrp` and the server reaches the map without Lua errors.
-- Confirm both MySQL connections work, SourceBans loads its ban list, and a test player can join.
+- With devmode `1`, confirm the core database works (or SQLite fallback is active) and that a test player can join without SourceBans. With devmode `0`, confirm both MySQL connections work and SourceBans loads its ban list before joining.
 - Join with a client and verify CSS and repository assets download or mount correctly.
 - Check F1–F4, job changes, salaries, XP saving, chat, doors, props/FPP, ATM banking, and the modules you plan to enable.
 - Verify map spawns, doors, ATM locations, arrest/jail, and the scheduled map behavior.

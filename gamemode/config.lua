@@ -3,8 +3,10 @@ Toggle settings
 Set to true or false
 */
 
+-- devmode = 1 disables SourceBans for local testing; set to 0 for live servers.
+GM.Config.devmode = 1
 -- voice3D - Enable/disable 3DVoice is enabled
-GM.Config.voice3D						= true
+GM.Config.voice3D = true
 -- adminnpcs - Whether or not NPCs should be admin only.
 GM.Config.adminnpcs 					= true
 -- AdminsCopWeapons - Enable/disable admins spawning with cop weapons

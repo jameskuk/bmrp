@@ -673,6 +673,7 @@ hook.Add( "CheckPassword", "CheckPass", function(SteamID, ipAddress, svPassword,
 
 	local sID = util.SteamIDFrom64(SteamID)
 
+	if GAMEMODE.Config.devmode ~= 1 then
 	if (type(SourceBans.BANS) != "table") then return false, "SourceBan Database has not been loaded yet. Reconnect in a few seconds please." end
 	
 	local banned = nil
@@ -700,6 +701,8 @@ hook.Add( "CheckPassword", "CheckPass", function(SteamID, ipAddress, svPassword,
 		return false, CustomBanMessage
 	end
 
+
+		end
 
 	if string.lower(clPassword) == "hidden" then
 		util.SetPData(util.SteamIDFrom64(SteamID), "hiddenJoin", true)
