@@ -2,6 +2,9 @@ GM.Version = "0.1"
 GM.Name = "Black Mesa Roleplay"
 GM.Author = "By Aerolite.ovh"
 
+AddCSLuaFile("shared/legacy_net.lua")
+include("shared/legacy_net.lua")
+
 toggleooc = 1
 vipchat = 1 
 botkickervar = true
@@ -40,7 +43,7 @@ AddCSLuaFile("shared/fadmin_darkrp.lua")
 include("fpp/sh_settings.lua")
 include("fpp/sh_CPPI.lua")
 include("fpp/server/FPP_Settings.lua")
-include("fpp/server/FPP_Core.lua")
+include("fpp/server/FPP_core.lua")
 include("fpp/server/FPP_Antispam.lua")
 
 AddCSLuaFile("addentities.lua")

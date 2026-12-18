@@ -15,7 +15,16 @@ local GAMEMODE = GM
 
 local RP_MySQLConfig = RP_MySQLConfig
 
-require("tmysql4")
+-- MySQL is optional. Let the gamemode use GMod's built-in SQLite database when
+-- the legacy tmysql4 binary module is not installed or cannot be loaded.
+if RP_MySQLConfig and RP_MySQLConfig.EnableMySQL then
+	local loaded, loadError = pcall(require, "tmysql4")
+	if not loaded or type(tmysql) ~= "table" then
+		ErrorNoHalt("[BMRP] tmysql4 is unavailable; falling back to SQLite. " .. tostring(loadError or "The module did not expose tmysql.") .. "\n")
+		RP_MySQLConfig.EnableMySQL = false
+	end
+end
+
 MySQLite = MySQLite or {}
 
 function MySQLite.initialize()

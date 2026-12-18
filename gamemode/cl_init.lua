@@ -2,6 +2,8 @@ GM.Version = "0.1"
 GM.Name = "Black Mesa Roleplay"
 GM.Author = "By Aerolite.ovh"
 
+include("shared/legacy_net.lua")
+
 DeriveGamemode("sandbox")
 util.PrecacheSound("earthquake.mp3")
 

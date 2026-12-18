@@ -2,6 +2,14 @@ local HM = { }
 local FoodItems = { }
 local MedItems = { }
 
+local function IsOnFoodCooldown(ply)
+	return (ply.FoodItemCooldownUntil or 0) > CurTime()
+end
+
+local function StartFoodCooldown(ply)
+	ply.FoodItemCooldownUntil = CurTime() + 3
+end
+
 local function AddFoodItem(name, mdl, amount, price)
 	FoodItems[name] = { model = mdl, amount = amount, price = price }
 end
@@ -83,24 +91,19 @@ local function BuyFood(ply, args)
 				return ""
 			end		
 			
-			if ply:GetNetworkedVar("FoodTimeout") ~= 1 then
-				if ply:CanAfford(cost) then
-					ply:AddMoney(-cost)
-				else
-					GAMEMODE:Notify(ply, 1, 4, DarkRP.getPhrase("cant_afford", ""))
-					return ""
-				end
-			end		
-			
-			if(ply:GetNetworkedVar("FoodTimeout") ~= 1)  then 
-			else
+			if IsOnFoodCooldown(ply) then
 				GAMEMODE:Notify(ply, 1, 4, "Wait 3 seconds between buying items!")
 				return ""
-			end	
-			ply:SetNetworkedVar( "FoodTimeout", 1 )
-			timer.Simple(3, function() 
-			ply:SetNetworkedVar( "FoodTimeout", 0 )
-			end)
+			end
+
+			if ply:CanAfford(cost) then
+				ply:AddMoney(-cost)
+			else
+				GAMEMODE:Notify(ply, 1, 4, DarkRP.getPhrase("cant_afford", ""))
+				return ""
+			end
+
+			StartFoodCooldown(ply)
 			
 			if ply:Team() == TEAM_HECUCOMMANDER then
 				if v.model == "models/warz/consumables/bag_mre.mdl" then
@@ -170,24 +173,19 @@ local function BuyMed(ply, args)
 				return ""
 			end
 			
-			if ply:GetNetworkedVar("FoodTimeout") ~= 1 then
-				if ply:CanAfford(cost) then
-					ply:AddMoney(-cost)
-				else
-					GAMEMODE:Notify(ply, 1, 4, DarkRP.getPhrase("cant_afford", ""))
-					return ""
-				end
-			end	
-			
-			if(ply:GetNetworkedVar("FoodTimeout") ~= 1)  then 
-			else
+			if IsOnFoodCooldown(ply) then
 				GAMEMODE:Notify(ply, 1, 4, "Wait 3 seconds between buying items!")
 				return ""
-			end	
-			ply:SetNetworkedVar( "FoodTimeout", 1 )
-			timer.Simple(3, function() 
-			ply:SetNetworkedVar( "FoodTimeout", 0 )
-			end)
+			end
+
+			if ply:CanAfford(cost) then
+				ply:AddMoney(-cost)
+			else
+				GAMEMODE:Notify(ply, 1, 4, DarkRP.getPhrase("cant_afford", ""))
+				return ""
+			end
+
+			StartFoodCooldown(ply)
 			
 			
 			GAMEMODE:Notify(ply, 0, 4, DarkRP.getPhrase("you_bought_x", k, tostring(cost)))

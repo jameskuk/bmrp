@@ -1,15 +1,14 @@
-"darkrp"
+"bmrp"
 {
 	"base"		"sandbox"
     "title"  "Black Mesa Roleplay"
     "version"   "0.1"
+    "category" "rp"
     "menusystem"	"1"
 
-    "author_name"   "LightRP: Rick darkalonio, DarkRP: Rickster, Pcwizdan, Sibre, philxyz, [GNC] Matt, Chrome Bolt, FPtje Falco, Eusion, Drakehawke"
-    "author_email"  ""
-    "author_url"    "https://github.com/FPtje/DarkRP"
+    "author_name"   "Aerolite Gaming (BMRP Classic); DarkRP contributors"
 
     "icon"  ""
-    "info"  ""
+    "info"  "Archived Aerolite Gaming Black Mesa Roleplay classic, originally developed around 2015. Community compatibility updates in progress."
     "hide"  "0"
 }
