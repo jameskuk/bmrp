@@ -77,7 +77,7 @@ function SWEP:PrimaryAttack()
 	if CurTime() < self.NextStrike then return end
 
 	self:NewSetWeaponHoldType("melee")
-	timer.Simple(0.3, function() if self:IsValid() then self:NewSetWeaponHoldType("normal") end end)
+	timer.Simple(0.3, function() if IsValid(self) then self:NewSetWeaponHoldType("normal") end end)
 
 	self.Owner:SetAnimation(PLAYER_ATTACK1)
 	self.Weapon:EmitSound(self.Sound)
@@ -153,7 +153,7 @@ function SWEP:SecondaryAttack()
 	if CurTime() < self.NextStrike then return end
 
 	self:NewSetWeaponHoldType("melee")
-	timer.Simple(0.3, function() if self:IsValid() then self:NewSetWeaponHoldType("normal") end end)
+	timer.Simple(0.3, function() if IsValid(self) then self:NewSetWeaponHoldType("normal") end end)
 
 	self.Owner:SetAnimation(PLAYER_ATTACK1)
 	self.Weapon:EmitSound(self.Sound)

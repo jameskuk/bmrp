@@ -20,7 +20,7 @@ function ENT:Initialize()
 
 	local phys = self:GetPhysicsObject()
 
-	if phys and phys:IsValid() then
+	if phys and IsValid(phys) then
 		phys:Wake()
 		phys:EnableMotion(false)
 	end

@@ -79,12 +79,12 @@ function SWEP:PrimaryAttack()
 	end
 
 	self:SetWeaponHoldType("pistol")
-	timer.Simple(0.2, function() if self:IsValid() then self:SetWeaponHoldType("normal") end end)
+	timer.Simple(0.2, function() if IsValid(self) then self:SetWeaponHoldType("normal") end end)
 
 	if CLIENT then return end
 
 	local phys = trace.Entity:GetPhysicsObject()
-	if not phys:IsValid() then return end
+	if not IsValid(phys) then return end
 	local mass = trace.Entity.RPOriginalMass and trace.Entity.RPOriginalMass or phys:GetMass()
 
 	self.Owner:GetTable().Pocket = self.Owner:GetTable().Pocket or {}
@@ -138,7 +138,7 @@ function SWEP:SecondaryAttack()
 	end
 
 	self:NewSetWeaponHoldType("pistol")
-	timer.Simple(0.2, function() if self:IsValid() then self:NewSetWeaponHoldType("normal") end end)
+	timer.Simple(0.2, function() if IsValid(self) then self:NewSetWeaponHoldType("normal") end end)
 
 	local ent = self.Owner:GetTable().Pocket[#self.Owner:GetTable().Pocket]
 	self.Owner:GetTable().Pocket[#self.Owner:GetTable().Pocket] = nil
@@ -215,7 +215,7 @@ if CLIENT then
 				items = table.ClearKeys(items)
 				Reload()
 				LocalPlayer():GetActiveWeapon():SetWeaponHoldType("pistol")
-				timer.Simple(0.2, function() if LocalPlayer():GetActiveWeapon():IsValid() then LocalPlayer():GetActiveWeapon():SetWeaponHoldType("normal") end end)
+				timer.Simple(0.2, function() if IsValid(LocalPlayer():GetActiveWeapon()) then LocalPlayer():GetActiveWeapon():SetWeaponHoldType("normal") end end)
 			end
 		end
 	end
@@ -245,7 +245,7 @@ if CLIENT then
 	usermessage.Hook("Pocket_RemoveItem", RemovePocketItem)
 
 	local function PocketMenu()
-		if frame and frame:IsValid() and frame:IsVisible() then return end
+		if frame and IsValid(frame) and frame:IsVisible() then return end
 		if LocalPlayer():GetActiveWeapon():GetClass() ~= "pocket" then return end
 		if not LocalPlayer():GetTable().Pocket then LocalPlayer():GetTable().Pocket = {} return end
 		for k,v in pairs(LocalPlayer():GetTable().Pocket) do if not IsValid(v) then table.remove(LocalPlayer():GetTable().Pocket, k) end end
@@ -277,7 +277,7 @@ elseif SERVER then
 			ply:GetTable().Pocket = table.ClearKeys(ply:GetTable().Pocket)
 
 			ply:GetActiveWeapon():SetWeaponHoldType("pistol")
-			timer.Simple(0.2, function() if ply:GetActiveWeapon():IsValid() then ply:GetActiveWeapon():SetWeaponHoldType("normal") end end)
+			timer.Simple(0.2, function() if IsValid(ply:GetActiveWeapon()) then ply:GetActiveWeapon():SetWeaponHoldType("normal") end end)
 
 			ply:DropPocketItem(ent)
 		end
@@ -297,7 +297,7 @@ elseif SERVER then
 		ent:SetPos(tr.HitPos)
 		ent:SetSolid(SOLID_VPHYSICS)
 		local phys = ent:GetPhysicsObject()
-		if phys:IsValid() then
+		if IsValid(phys) then
 			phys:EnableCollisions(true)
 			phys:EnableMotion(true)
 			phys:Wake()

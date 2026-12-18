@@ -106,7 +106,7 @@ function SWEP:PrimaryAttack()
 	elseif CLIENT then
 		self.Dots = self.Dots or ""
 		timer.Create("LockPickDots", 0.5, 0, function()
-			if not self:IsValid() then timer.Destroy("LockPickDots") return end
+			if not IsValid(self) then timer.Remove("LockPickDots") return end
 			local len = string.len(self.Dots)
 			local dots = {[0]=".", [1]="..", [2]="...", [3]=""}
 			self.Dots = dots[len]
@@ -116,8 +116,8 @@ end
 
 function SWEP:Holster()
 	self.IsLockPicking = false
-	if SERVER then timer.Destroy("LockPickSounds") end
-	if CLIENT then timer.Destroy("LockPickDots") end
+	if SERVER then timer.Remove("LockPickSounds") end
+	if CLIENT then timer.Remove("LockPickDots") end
 	return true
 end
 
@@ -135,15 +135,15 @@ function SWEP:Succeed()
 		trace.Entity:Fire("open", "", .6)
 		trace.Entity:Fire("setanimation","open",.6)
 	end
-	if SERVER then timer.Destroy("LockPickSounds") end
-	if CLIENT then timer.Destroy("LockPickDots") end
+	if SERVER then timer.Remove("LockPickSounds") end
+	if CLIENT then timer.Remove("LockPickDots") end
 end
 
 function SWEP:Fail()
 	self.IsLockPicking = false
 	self:SetWeaponHoldType("normal")
-	if SERVER then timer.Destroy("LockPickSounds") end
-	if CLIENT then timer.Destroy("LockPickDots") end
+	if SERVER then timer.Remove("LockPickSounds") end
+	if CLIENT then timer.Remove("LockPickDots") end
 end
 
 function SWEP:Think()

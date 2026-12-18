@@ -118,7 +118,7 @@ function ENT:Draw()
 
 	if ((HasPhysgun and LocalPlayer():KeyDown(IN_ATTACK)) or LocalPlayer():KeyDown(IN_USE))
 		and posX > -500 and posX < 500 and posY < 250 and posY > -250 then
-		if not self.Disabled and self.HTML and self.HTML:IsValid() and self.CanClickAgain and CurTime() > self.CanClickAgain then
+		if not self.Disabled and IsValid(self.HTML) and self.CanClickAgain and CurTime() > self.CanClickAgain then
 			self.CanClickAgain = CurTime() + 1
 			self.HTML:SetPaintedManually(false)
 			self.HTML:SetPos(0, 100)

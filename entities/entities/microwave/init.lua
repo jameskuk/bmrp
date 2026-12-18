@@ -124,7 +124,7 @@ function ENT:Think()
 end
 
 function ENT:OnRemove()
-	timer.Destroy(self:EntIndex())
+	timer.Remove(self:EntIndex())
 	local ply = self:Getowning_ent()
 	if not IsValid(ply) then return end
 end

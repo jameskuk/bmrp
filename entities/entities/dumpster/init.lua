@@ -18,7 +18,7 @@ end
 
 function ENT:Touch( hitEnt )
  	local dumpstersounds = {"doors/vent_open1.wav", "doors/vent_open2.wav", "doors/vent_open3.wav"}
-	if ( hitEnt:IsValid() and hitEnt:GetModel() == "models/props_junk/garbage_bag001a.mdl" ) then
+	if ( IsValid(hitEnt) and hitEnt:GetModel() == "models/props_junk/garbage_bag001a.mdl" ) then
  		hitEnt:Remove()
 		self:EmitSound(table.Random(dumpstersounds), 60, 100)
 	end
@@ -39,7 +39,7 @@ function ENT:OnTakeDamage(dmg)
 end
 
 function ENT:OnRemove()
-	timer.Destroy(self:EntIndex())
+	timer.Remove(self:EntIndex())
 	local ply = self:Getowning_ent()
 	if not IsValid(ply) then return end
 end

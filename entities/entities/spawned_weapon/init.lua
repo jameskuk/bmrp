@@ -37,7 +37,7 @@ function ENT:Use(activator, caller)
 	local class = self.weaponclass
 	local weapon = ents.Create(class)
 
-	if not weapon:IsValid() then return false end
+	if not IsValid(weapon) then return false end
 
 	if not weapon:IsWeapon() then
 		weapon:SetPos(self:GetPos())

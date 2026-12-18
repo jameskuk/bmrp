@@ -48,7 +48,7 @@ if CLIENT then
 
 		wep.Dots = wep.Dots or ""
 		timer.Create("WeaponCheckDots", 0.5, 0, function()
-			if not wep:IsValid() then timer.Destroy("WeaponCheckDots") return end
+			if not IsValid(wep) then timer.Remove("WeaponCheckDots") return end
 			local len = string.len(wep.Dots)
 			local dots = {[0]=".", [1]="..", [2]="...", [3]=""}
 			wep.Dots = dots[len]
@@ -75,7 +75,7 @@ function SWEP:PrimaryAttack()
 
 	local result = ""
 	for k,v in pairs(trace.Entity:GetWeapons()) do
-		if v:IsValid() then
+		if IsValid(v) then
 			result = result..", ".. v:GetClass()
 		end
 	end
@@ -157,8 +157,8 @@ end
 
 function SWEP:Holster()
 	self.IsWeaponChecking = false
-	if SERVER then timer.Destroy("WeaponCheckSounds") end
-	if CLIENT then timer.Destroy("WeaponCheckDots") end
+	if SERVER then timer.Remove("WeaponCheckSounds") end
+	if CLIENT then timer.Remove("WeaponCheckDots") end
 	return true
 end
 
@@ -223,8 +223,8 @@ end
 function SWEP:Fail()
 	self.IsWeaponChecking = false
 	self:SetWeaponHoldType("normal")
-	if SERVER then timer.Destroy("WeaponCheckSounds") end
-	if CLIENT then timer.Destroy("WeaponCheckDots") end
+	if SERVER then timer.Remove("WeaponCheckSounds") end
+	if CLIENT then timer.Remove("WeaponCheckDots") end
 end
 
 function SWEP:Think()
